@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import type { FormEvent, ReactNode } from "react";
 import { supabase, supabaseConfigured } from "./lib/supabase";
 
 type Status = "done" | "skipped";
