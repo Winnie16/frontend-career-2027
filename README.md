@@ -28,7 +28,7 @@ This repository is public, so GitHub Pages is available on the GitHub Free plan.
 3. Save. The workflow in `.github/workflows/deploy.yml` builds the Vite app and deploys the `dist` folder on every push to `main`.
 4. Once the first deployment succeeds, open the Pages section and choose **Visit site**.
 
-The expected site URL is:
+Expected site URL:
 
 https://winnie16.github.io/frontend-career-2027/
 
