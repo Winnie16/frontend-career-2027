@@ -43,7 +43,7 @@ The app can run without Supabase, but local browser storage does **not** sync be
 
 1. Reuse your existing Supabase project on its Free plan (or create one if you have an available free project slot).
 2. In Supabase **SQL Editor**, run `supabase/migrations/202701010001_frontend_career_progress.sql`.
-3. In the Cloudflare Pages project, open **Settings** → **Environment variables** and add these for the **Production** environment (and Preview too, if you want preview deployments to use the backend):
+3. In the Cloudflare Pages project, open **Settings** → **Variables and Secrets** and add these under the **Production** environment (and Preview too, if you want preview deployments to use the backend):
    - `VITE_SUPABASE_URL` = your Supabase Project URL
    - `VITE_SUPABASE_ANON_KEY` = your Supabase publishable key (or legacy anon key)
 4. Trigger a new deployment so Vite can include those build-time variables.
