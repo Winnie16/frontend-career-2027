@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { supabase, supabaseConfigured } from "./lib/supabase";
 
 type Status = "done" | "skipped";
@@ -208,6 +209,7 @@ const weeklyLessons: Module[] = [
 ];
 const remainingModules = modules.slice(0,1);
 void remainingModules;
+void weeklyLessons;
 
 
 const interviewModules: Module[] = [
@@ -314,9 +316,7 @@ export default function App() {
   const [dsaTitle,setDsaTitle]=useState("");
   const [dsaPattern,setDsaPattern]=useState("Arrays / Hash Map");
   const [dsaReflection,setDsaReflection]=useState("");
-  const [weeklyNote,setWeeklyNote]=useState("");
   const [showAuth,setShowAuth]=useState(false);
-  const [selectedDay,setSelectedDay]=useState(1);
 
   useEffect(()=>{
     try {
@@ -409,12 +409,11 @@ export default function App() {
     setAuthMessage(error?.message??"Check your email to confirm your account.");setAuthLoading(false);
   };
   const signOut=async()=>{await supabase?.auth.signOut();setUser(null);setSync("Local progress");};
-  const saveDsa=(e:React.FormEvent)=>{
+  const saveDsa=(e:FormEvent)=>{
     e.preventDefault();if(!dsaTitle.trim())return;
     setProgress(p=>({...p,dsa:[{id:crypto.randomUUID(),title:dsaTitle.trim(),pattern:dsaPattern,status:"Attempted",reflection:dsaReflection,date},...p.dsa]}));
     setDsaTitle("");setDsaReflection("");
   };
-  const todayKey=date;
   const timerText=String(Math.floor(timer/60)).padStart(2,"0")+":"+String(timer%60).padStart(2,"0");
   const nav=[["Overview","◫"],["Today","◷"],["Roadmap","▦"],["DSA Practice","⌘"],["Capstone","▣"],["Weekly Review","↗"]];
   const progressBar=(v:number)=><div className="progress-track"><div className="progress-fill" style={{width:fmtPct(clamp(v,0,100))}}/></div>;
