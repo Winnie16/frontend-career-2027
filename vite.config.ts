@@ -3,5 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/frontend-career-2027/",
+  // Cloudflare Pages serves this project from the site's root URL.
+  base: "/",
 });
