@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";\nimport type { FormEvent, ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { supabase, supabaseConfigured } from "./lib/supabase";
 
 type Status = "done" | "skipped";
@@ -260,7 +261,8 @@ const interviewModules: Module[] = [
   ]}
 ];
 const allModules = [...modules,...interviewModules];
-\nconst initialProgress = (): Progress => ({
+
+const initialProgress = (): Progress => ({
   completed:{},notes:{},dsa:[],reviews:{},startDate:"2027-01-01",streakBest:0
 });
 const keyDate = (date: Date) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
